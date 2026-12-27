@@ -625,6 +625,104 @@ th.sortable.desc::after { content: ' ▼'; color: var(--gold); }
 .li-card.hr .li-card-hdr{border-bottom-color:rgba(96,192,128,.35);} .li-card.hr .li-card-name{color:var(--hr);text-shadow:0 0 10px rgba(96,192,128,.25);} .li-card.hr .li-sched-day{color:var(--hr);}
 .li-card.hr .li-link{border-color:rgba(96,192,128,.3);color:var(--hr);} .li-card.hr .li-link:hover{background:rgba(96,192,128,.1);border-color:var(--hr);color:#fff;}
 @media(max-width:700px) { .li-week-grid { grid-template-columns:1fr; } }
+
+/* ── PRESENTATION TAB ── */
+.pres-wrap { padding: 6px 0 40px; }
+.pres-selector-row { display:flex; align-items:center; gap:10px; margin-bottom:24px; flex-wrap:wrap; }
+.pres-stage {
+  position:relative; border-radius:16px;
+  border:2px solid rgba(240,192,64,.35);
+  overflow:hidden; min-height:480px;
+  background:rgba(2,4,20,.75);
+  box-shadow:0 0 50px rgba(240,192,64,.08), 0 8px 40px rgba(0,0,0,.5);
+}
+.pres-bg-glow {
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% -5%, rgba(240,192,64,.13) 0%, transparent 60%),
+    radial-gradient(ellipse 45% 45% at 10% 110%, rgba(90,50,210,.1) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 45% at 90% 110%, rgba(200,60,60,.08) 0%, transparent 55%);
+}
+.pres-stage-inner {
+  position:relative; z-index:1;
+  display:flex; flex-direction:column; align-items:center;
+  padding:44px 24px 52px;
+  animation:pres-fade-in .5s ease both;
+}
+.pres-badge {
+  font-size:.9rem; font-weight:800; letter-spacing:.22em;
+  color:var(--gold); text-transform:uppercase;
+  text-shadow:0 0 14px var(--gold-glow);
+  margin-bottom:30px;
+  animation:pres-shimmer 2.8s ease-in-out infinite;
+}
+.pres-avatar-wrap {
+  width:250px; height:250px; border-radius:50%;
+  border:4px solid var(--gold);
+  overflow:hidden; display:flex; align-items:center; justify-content:center;
+  font-size:5rem; font-weight:900; color:#020810;
+  animation:pres-pulse-glow 2.6s ease-in-out infinite;
+  margin-bottom:30px; flex-shrink:0;
+}
+.pres-avatar-img { width:100%; height:100%; object-fit:cover; display:block; }
+.pres-avatar-init { font-size:5rem; font-weight:900; color:#020810; }
+.pres-team-name {
+  font-size:2.4rem; font-weight:900; color:var(--gold);
+  letter-spacing:.06em; text-align:center; line-height:1.2;
+  text-shadow:0 0 28px rgba(240,192,64,.65), 0 0 70px rgba(240,192,64,.25);
+  margin-bottom:12px;
+  animation:pres-scale-in .5s ease both;
+}
+.pres-cycle-info { font-size:.95rem; color:var(--text-dim); margin-bottom:20px; text-align:center; }
+.pres-congrats {
+  font-size:1.05rem; color:var(--text-sec);
+  margin-bottom:38px; text-align:center; line-height:1.7; max-width:520px;
+}
+.pres-section { width:100%; max-width:580px; margin-bottom:30px; }
+.pres-section-title {
+  color:var(--gold); font-size:.78rem; font-weight:700;
+  text-transform:uppercase; letter-spacing:.12em;
+  text-align:center; margin-bottom:14px;
+  text-shadow:0 0 8px var(--gold-glow);
+  border-bottom:1px solid rgba(240,192,64,.22); padding-bottom:8px;
+}
+.pres-roster-chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+.pres-chip {
+  display:inline-block; padding:7px 18px; border-radius:20px;
+  border:1px solid rgba(240,192,64,.45); background:rgba(240,192,64,.07);
+  color:var(--text-sec); font-size:.88rem; font-weight:600;
+  text-decoration:none; transition:all .2s;
+}
+.pres-chip:hover {
+  border-color:var(--gold); color:var(--gold);
+  background:rgba(240,192,64,.15);
+  box-shadow:0 0 10px rgba(240,192,64,.2);
+  text-decoration:none;
+}
+.pres-standings-list { width:100%; }
+.pres-std-row {
+  display:flex; align-items:center; padding:9px 12px;
+  border-bottom:1px solid rgba(30,50,80,.6);
+  font-size:.95rem; gap:8px; transition:background .12s;
+}
+.pres-std-row:hover { background:rgba(40,80,150,.22); }
+.pres-std-row.pres-champ-row { background:rgba(240,192,64,.08); border-color:rgba(240,192,64,.28); }
+.pres-std-rank { width:28px; color:var(--text-dim); flex-shrink:0; text-align:center; }
+.pres-std-team { flex:1; color:var(--text-pri); display:flex; align-items:center; gap:6px; }
+.pres-std-pts  { font-weight:700; color:var(--gold); text-shadow:0 0 6px var(--gold-glow); }
+.pres-std-row.pres-champ-row .pres-std-team { color:var(--gold); font-weight:700; }
+.pres-active-msg { display:flex; flex-direction:column; align-items:center; padding:70px 24px; text-align:center; }
+
+@keyframes pres-pulse-glow {
+  0%,100% { box-shadow:0 0 0 4px rgba(240,192,64,.3),0 0 32px rgba(240,192,64,.45),0 0 65px rgba(240,192,64,.15); }
+  50%     { box-shadow:0 0 0 8px rgba(240,192,64,.5),0 0 55px rgba(240,192,64,.65),0 0 110px rgba(240,192,64,.28); }
+}
+@keyframes pres-fade-in  { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+@keyframes pres-scale-in { from{opacity:0;transform:scale(.82)}       to{opacity:1;transform:scale(1)} }
+@keyframes pres-shimmer  {
+  0%,100% { text-shadow:0 0 10px var(--gold-glow); }
+  50%     { text-shadow:0 0 24px rgba(240,192,64,.9),0 0 55px rgba(240,192,64,.4); }
+}
 </style>
 </head>
 <body>
@@ -655,7 +753,8 @@ th.sortable.desc::after { content: ' ▼'; color: var(--gold); }
       <div class="nav-item"          id="nav-cycles"      onclick="openTab('cycles')"    ><span class="nav-icon">🔄</span>Cycles</div>
       <div class="nav-item"          id="nav-champions"   onclick="openTab('champions')" ><span class="nav-icon">👑</span>Champions</div>
       <div class="nav-item"          id="nav-leagueinfo"  onclick="openTab('leagueinfo')"><span class="nav-icon">🗺</span>Leagues Info</div>
-      <div class="nav-item"          id="nav-teams"       onclick="openTab('teams')"     ><span class="nav-icon">🛡</span>Teams</div>
+      <div class="nav-item"          id="nav-teams"         onclick="openTab('teams')"        ><span class="nav-icon">🛡</span>Teams</div>
+      <div class="nav-item"          id="nav-presentation"  onclick="openTab('presentation')" ><span class="nav-icon">🎉</span>Presentation</div>
       <a class="nav-item" href="https://script.google.com/macros/s/AKfycbwUHbg75pPTY1-kvNNd8DxRh_CyZCkDNTjrmzcrw8oKA3o3Yw2gOKoNImtazZVchmzD/exec" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;"><span class="nav-icon">⚓</span>Captain's Hub</a>
     </nav>
     <div class="sidebar-bottom">
@@ -715,6 +814,17 @@ th.sortable.desc::after { content: ' ▼'; color: var(--gold); }
       <!-- TEAMS -->
       <div id="tab-teams" class="tab-panel">
         <div id="teams-content"><div class="loading">Loading teams…</div></div>
+      </div>
+
+      <!-- PRESENTATION -->
+      <div id="tab-presentation" class="tab-panel">
+        <div class="pres-wrap">
+          <div class="pres-selector-row">
+            <label for="pres-cycle-sel" style="color:var(--text-dim);font-size:.85rem;font-weight:600;letter-spacing:.04em">CYCLE:</label>
+            <select id="pres-cycle-sel" onchange="presSelectCycle(this.value)"></select>
+          </div>
+          <div id="pres-stage"><div class="loading">Loading…</div></div>
+        </div>
       </div>
 
       <!-- LEAGUE INFO -->
@@ -1172,11 +1282,12 @@ function loadTab(tab) {
     calendar:   'obWAGetScheduleForClient',
     players:    'obWAGetPlayersForClient',
     cycles:     'obWAGetCyclesForClient',
-    champions:  'obWAGetCyclesForClient',
-    teams:      'obWAGetTeamsForClient'
+    champions:    'obWAGetCyclesForClient',
+    presentation: 'obWAGetCyclesForClient',
+    teams:        'obWAGetTeamsForClient'
   }[tab];
   if (!gasMethod) return; // static tabs (e.g. leagueinfo) need no data fetch
-  var stateKey = tab === 'calendar' ? 'schedule' : tab === 'champions' ? 'cycles' : tab;
+  var stateKey = tab === 'calendar' ? 'schedule' : (tab === 'champions' || tab === 'presentation') ? 'cycles' : tab;
   if (STATE[stateKey]) { renderTab(tab, STATE[stateKey]); return; }
 
   google.script.run
@@ -1195,7 +1306,8 @@ function renderTab(tab, d) {
   else if (tab === 'players')    renderPlayers(d);
   else if (tab === 'cycles')     renderCycles(d);
   else if (tab === 'champions')  renderChampions(d);
-  else if (tab === 'teams')      renderTeams(d);
+  else if (tab === 'teams')         renderTeams(d);
+  else if (tab === 'presentation')  renderPresentation(d);
 }
 
 // ── Team colors ───────────────────────────────────────────────────────────────
@@ -1639,6 +1751,163 @@ function renderTeams(data) {
   el.innerHTML = html;
 }
 
+// ── PRESENTATION ─────────────────────────────────────────────────────────────
+function renderPresentation(data) {
+  var el = document.getElementById('pres-stage');
+  if (!data || data.error) { el.innerHTML = '<div class="empty">' + (data && data.error || 'No data') + '</div>'; return; }
+
+  var cycles  = (data.cycles || []).slice().reverse(); // newest first
+  var sel     = document.getElementById('pres-cycle-sel');
+  sel.innerHTML = '';
+
+  // Completed cycles (with champion) newest first, then active cycle at bottom
+  var completed = cycles.filter(function(c) { return !c.active && c.champion; });
+  var active    = cycles.find(function(c)   { return c.active; });
+
+  completed.forEach(function(cyc) {
+    var opt = document.createElement('option');
+    opt.value = cyc.name;
+    opt.textContent = cyc.name + ' — ' + (cyc.label || cyc.start + ' → ' + cyc.end) + '  🏆 ' + cyc.champion;
+    sel.appendChild(opt);
+  });
+  if (active) {
+    var opt = document.createElement('option');
+    opt.value = active.name;
+    opt.textContent = active.name + ' ★ In Progress';
+    sel.appendChild(opt);
+  }
+
+  // Auto-select the most recent completed cycle; show without confetti on first load
+  var defaultCycle = completed[0] || active;
+  if (defaultCycle) {
+    sel.value = defaultCycle.name;
+    presSelectCycle(defaultCycle.name, false);
+  }
+}
+
+function presSelectCycle(cycleName, doConfetti) {
+  if (doConfetti === undefined) doConfetti = true;
+  var cyclesArr = STATE.cycles && STATE.cycles.cycles;
+  var cyc = (cyclesArr || []).find(function(c) { return c.name === cycleName; });
+  var el  = document.getElementById('pres-stage');
+  if (!cyc) { el.innerHTML = '<div class="empty">Cycle not found.</div>'; return; }
+
+  if (cyc.active || !cyc.champion) {
+    el.innerHTML =
+      '<div class="pres-active-msg">' +
+        '<div style="font-size:4rem;margin-bottom:20px">⭐</div>' +
+        '<div style="font-size:1.5rem;font-weight:800;color:var(--gold);margin-bottom:10px">' + cyc.name + '</div>' +
+        '<div style="font-size:.95rem;color:var(--text-sec);margin-bottom:8px">' + (cyc.label ? cyc.label + '  · ' : '') + cyc.start + ' – ' + cyc.end + '</div>' +
+        '<div style="font-size:1rem;color:var(--text-muted);margin-top:16px">This cycle is currently in progress</div>' +
+      '</div>';
+    return;
+  }
+
+  var champName = cyc.champion;
+  var avatarUrl = TEAM_AVATARS[champName];
+  var avatarHtml = avatarUrl
+    ? '<img src="' + avatarUrl + '" class="pres-avatar-img" alt="' + champName + '" loading="lazy">'
+    : '<div class="pres-avatar-init">' + tInit(champName) + '</div>';
+
+  var rosterHtml = '';
+  if (cyc.champRoster && cyc.champRoster.length) {
+    rosterHtml =
+      '<div class="pres-section">' +
+        '<div class="pres-section-title">Champion Roster</div>' +
+        '<div class="pres-roster-chips">' +
+          cyc.champRoster.map(function(p) {
+            return '<a class="pres-chip" href="https://www.casino.org/replaypoker/profile/' +
+              encodeURIComponent(p) + '" target="_blank" rel="noopener">' + p + '</a>';
+          }).join('') +
+        '</div>' +
+      '</div>';
+  }
+
+  var standingsHtml = '';
+  if (cyc.standings && cyc.standings.length) {
+    standingsHtml =
+      '<div class="pres-section">' +
+        '<div class="pres-section-title">Final Standings</div>' +
+        '<div class="pres-standings-list">' +
+          cyc.standings.map(function(t, i) {
+            var isChamp = t.team === champName;
+            return '<div class="pres-std-row' + (isChamp ? ' pres-champ-row' : '') + '">' +
+              '<div class="pres-std-rank">' + (i + 1) + '</div>' +
+              '<div class="pres-std-team">' + avHtml(t.team, 20) + t.team + '</div>' +
+              '<div class="pres-std-pts">' + fmtN(t.total) + '</div>' +
+            '</div>';
+          }).join('') +
+        '</div>' +
+      '</div>';
+  }
+
+  el.innerHTML =
+    '<div class="pres-bg-glow"></div>' +
+    '<div class="pres-stage-inner">' +
+      '<div class="pres-badge">🏆 &nbsp; CYCLE CHAMPION &nbsp; 🏆</div>' +
+      '<div class="pres-avatar-wrap" style="background:' + tColor(champName) + '">' + avatarHtml + '</div>' +
+      '<div class="pres-team-name">' + champName + '</div>' +
+      '<div class="pres-cycle-info">' + cyc.name +
+        (cyc.label ? ' &nbsp;·&nbsp; ' + cyc.label : '') +
+        ' &nbsp;·&nbsp; ' + cyc.start + ' – ' + cyc.end + '</div>' +
+      '<div class="pres-congrats">🎉 Congratulations to <strong>' + champName + '</strong> on a spectacular cycle victory! Well played by every member of the team. 🎉</div>' +
+      rosterHtml +
+      standingsHtml +
+    '</div>';
+
+  if (doConfetti) launchConfetti();
+}
+
+function launchConfetti() {
+  var canvas = document.getElementById('pres-confetti');
+  if (!canvas) return;
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+  var ctx    = canvas.getContext('2d');
+  var pieces = [];
+  var colors = ['#f0c040','#e05050','#5090e0','#50c080','#c050e0','#e09040','#ffffff','#ff80a0'];
+  for (var i = 0; i < 160; i++) {
+    pieces.push({
+      x:   Math.random() * canvas.width,
+      y:   -20 - Math.random() * canvas.height * .6,
+      w:   5 + Math.random() * 10,
+      h:   8 + Math.random() * 14,
+      vx:  (Math.random() - .5) * 4.5,
+      vy:  2.5 + Math.random() * 4.5,
+      rot: Math.random() * Math.PI * 2,
+      rv:  (Math.random() - .5) * .18,
+      col: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+  var start = Date.now();
+  var DURATION = 2800;
+  var FADE     = 700;
+
+  function frame() {
+    var elapsed = Date.now() - start;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    var allBelow = true;
+    pieces.forEach(function(p) {
+      if (p.y < canvas.height + 20) allBelow = false;
+      p.x  += p.vx;
+      p.y  += p.vy;
+      p.rot += p.rv;
+      p.vy  += 0.09;
+      var alpha = elapsed < DURATION ? 1 : Math.max(0, 1 - (elapsed - DURATION) / FADE);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.col;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    if (!allBelow || elapsed < DURATION + FADE) requestAnimationFrame(frame);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  requestAnimationFrame(frame);
+}
+
 // ── Sync scrollbar ─────────────────────────────────────────────────────────────
 function syncScroll(wrapId, topId, spacerId) {
   var wrap = document.getElementById(wrapId), top = document.getElementById(topId), sp = document.getElementById(spacerId);
@@ -1670,6 +1939,7 @@ google.script.run
     .catch(function(){});
 })();
 </script>
+<canvas id="pres-confetti" style="position:fixed;inset:0;pointer-events:none;z-index:9999;display:block"></canvas>
 <div id="ob-page-footer" style="text-align:center;padding:8px 0 12px;font-size:11px;color:#f0c040;opacity:0.8">👁 PAGE VIEWS: <span id="obPvCount">—</span></div>
 </body>
 </html>
