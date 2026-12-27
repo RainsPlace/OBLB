@@ -1928,51 +1928,109 @@ function copyPresentation() {
   var btn       = document.getElementById('pres-copy-btn');
   if (!cyc || !cyc.champion || !btn) return;
 
-  var webUrl = typeof WEBAPP_URL !== 'undefined' ? WEBAPP_URL : '';
+  btn.disabled = true; btn.textContent = '⏳ Rendering…';
 
-  var rosterHtml = cyc.champRoster && cyc.champRoster.length
-    ? cyc.champRoster.map(function(p) {
-        return '<a href="https://www.casino.org/replaypoker/profile/' + encodeURIComponent(p) + '">' + p + '</a>';
-      }).join(' &middot; ')
-    : '';
+  var champName = cyc.champion;
+  var avatarUrl = TEAM_AVATARS[champName];
+  var W = 500, H = 400;
 
-  var rosterText = cyc.champRoster ? cyc.champRoster.join(' · ') : '';
+  function drawAndCopy(avatarImg) {
+    var cvs = document.createElement('canvas');
+    cvs.width = W; cvs.height = H;
+    var ctx = cvs.getContext('2d');
 
-  var htmlStr =
-    '<p><strong>🏆 CYCLE CHAMPION — ' + cyc.champion + ' 🏆</strong></p>' +
-    '<p><strong>' + cyc.name + '</strong>' + (cyc.label ? ' — ' + cyc.label : '') + ' &nbsp;(' + cyc.start + ' – ' + cyc.end + ')</p>' +
-    '<p>🎉 Congratulations to <strong>' + cyc.champion + '</strong> on a spectacular cycle victory! Well played by every member of the team.</p>' +
-    (rosterHtml ? '<p><strong>Champion Roster:</strong><br>' + rosterHtml + '</p>' : '') +
-    (webUrl ? '<p><a href="' + webUrl + '">🌟 View Full Standings</a></p>' : '');
+    // Static confetti scattered at random positions across the card
+    var colors = ['#f0c040','#e05050','#5090e0','#50c080','#c050e0','#e09040','#ffffff','#ff80a0'];
+    var particles = [];
+    for (var i = 0; i < 90; i++) {
+      particles.push({
+        x: Math.random() * W, y: Math.random() * H,
+        w: 4 + Math.random() * 8, h: 6 + Math.random() * 11,
+        rot: Math.random() * Math.PI * 2,
+        col: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
 
-  var textStr =
-    '🏆 CYCLE CHAMPION — ' + cyc.champion + ' 🏆\n' +
-    cyc.name + (cyc.label ? ' — ' + cyc.label : '') + ' (' + cyc.start + ' – ' + cyc.end + ')\n\n' +
-    '🎉 Congratulations to ' + cyc.champion + ' on a spectacular cycle victory! Well played by every member of the team.\n' +
-    (rosterText ? '\nChampion Roster: ' + rosterText : '') +
-    (webUrl ? '\n\nView Full Standings: ' + webUrl : '');
+    // Background
+    var grad = ctx.createRadialGradient(W/2, 0, 0, W/2, H*.6, H*.9);
+    grad.addColorStop(0, 'rgba(240,192,64,.16)');
+    grad.addColorStop(.4, '#03060f');
+    grad.addColorStop(1, '#010208');
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
 
-  function flash(ok) {
-    var orig = btn.textContent;
-    btn.textContent = ok ? '✓ Copied!' : '✓ Copied (plain text)';
-    btn.style.borderColor = 'var(--green)'; btn.style.color = 'var(--green)';
-    setTimeout(function() { btn.textContent = orig; btn.style.borderColor = ''; btn.style.color = ''; }, 2200);
+    // Border
+    ctx.strokeStyle = 'rgba(240,192,64,.55)'; ctx.lineWidth = 2;
+    ctx.strokeRect(2, 2, W-4, H-4);
+
+    // Header label
+    ctx.fillStyle = '#f0c040'; ctx.textAlign = 'center';
+    ctx.font = 'bold 13px Arial'; ctx.fillText('CYCLE CHAMPION', W/2, 32);
+
+    // Avatar circle
+    var cx = W/2, cy = 138, r = 60;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2);
+    ctx.strokeStyle = '#f0c040'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.clip();
+    if (avatarImg) {
+      ctx.drawImage(avatarImg, cx-r, cy-r, r*2, r*2);
+    } else {
+      ctx.fillStyle = tColor(champName); ctx.fill();
+      ctx.fillStyle = '#020810'; ctx.font = 'bold 42px Arial';
+      ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+      ctx.fillText(tInit(champName), cx, cy);
+    }
+    ctx.restore(); ctx.textBaseline = 'alphabetic';
+
+    // Team name
+    var fs = champName.length > 18 ? 18 : champName.length > 13 ? 22 : 26;
+    ctx.fillStyle = '#f0c040'; ctx.textAlign = 'center';
+    ctx.font = 'bold ' + fs + 'px Arial'; ctx.fillText(champName, W/2, 230);
+
+    // Cycle info
+    ctx.fillStyle = '#c0daf8'; ctx.font = '12px Arial';
+    ctx.fillText(cyc.name + '  ·  ' + cyc.start + ' – ' + cyc.end, W/2, 253);
+
+    // Roster
+    var roster = cyc.champRoster || [];
+    if (roster.length) {
+      ctx.fillStyle = '#f0c040'; ctx.font = 'bold 10px Arial';
+      ctx.fillText('CHAMPION ROSTER', W/2, 285);
+      ctx.fillStyle = '#e0f0ff'; ctx.font = '11px Arial';
+      for (var ri = 0; ri < Math.min(roster.length, 9); ri += 3) {
+        ctx.fillText(roster.slice(ri, ri+3).join('  ·  '), W/2, 303 + Math.floor(ri/3)*17);
+      }
+    }
+
+    // Confetti overlay
+    particles.forEach(function(p) {
+      ctx.save(); ctx.globalAlpha = .88;
+      ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    }); ctx.globalAlpha = 1;
+
+    function flash(label) {
+      btn.textContent = label; btn.disabled = false;
+      btn.style.borderColor = 'var(--green)'; btn.style.color = 'var(--green)';
+      setTimeout(function() { btn.textContent = '📋 Copy Presentation'; btn.style.borderColor = ''; btn.style.color = ''; }, 2200);
+    }
+
+    cvs.toBlob(function(blob) {
+      try {
+        navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+          .then(function() { flash('✓ Image Copied!'); })
+          .catch(function() { flash('✗ Copy failed'); });
+      } catch(e) { flash('✗ Copy failed'); }
+    }, 'image/png');
   }
 
-  try {
-    navigator.clipboard.write([new ClipboardItem({
-      'text/html':  new Blob([htmlStr],  { type: 'text/html' }),
-      'text/plain': new Blob([textStr], { type: 'text/plain' })
-    })]).then(function() { flash(true); }).catch(function() {
-      var ta = document.createElement('textarea'); ta.value = textStr;
-      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-      flash(false);
-    });
-  } catch(e) {
-    var ta = document.createElement('textarea'); ta.value = textStr;
-    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-    flash(false);
-  }
+  if (avatarUrl) {
+    var img = new Image(); img.crossOrigin = 'anonymous';
+    img.onload  = function() { drawAndCopy(img); };
+    img.onerror = function() { drawAndCopy(null); };
+    img.src = avatarUrl;
+  } else { drawAndCopy(null); }
 }
 
 function savePresGif() {
