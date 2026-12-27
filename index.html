@@ -831,6 +831,8 @@ th.sortable.desc::after { content: ' ▼'; color: var(--gold); }
           <div class="pres-selector-row">
             <label for="pres-cycle-sel" style="color:var(--text-dim);font-size:.85rem;font-weight:600;letter-spacing:.04em">CYCLE:</label>
             <select id="pres-cycle-sel" onchange="presSelectCycle(this.value)"></select>
+            <button class="pres-btn" id="pres-copy-btn" onclick="copyPresentation()">📋 Copy Presentation</button>
+            <button class="pres-btn" id="pres-gif-btn"  onclick="savePresGif()">🎬 Save as GIF</button>
           </div>
           <div id="pres-stage"><div class="loading">Loading…</div></div>
         </div>
@@ -1862,10 +1864,6 @@ function presSelectCycle(cycleName, doConfetti) {
       '<div class="pres-congrats">🎉 Congratulations to <strong>' + champName + '</strong> on a spectacular cycle victory! Well played by every member of the team. 🎉</div>' +
       rosterHtml +
       standingsHtml +
-      '<div class="pres-actions">' +
-        '<button class="pres-btn" id="pres-copy-btn" onclick="copyPresentation()">📋 Copy Presentation</button>' +
-        '<button class="pres-btn" id="pres-gif-btn"  onclick="savePresGif()">🎬 Save as GIF</button>' +
-      '</div>' +
     '</div>';
 
   if (doConfetti) launchConfetti();
